@@ -4,7 +4,7 @@
 
 ### -> Live demo: [revisewithcards.com](https://revisewithcards.com)
 
-![revisewithcards landing page](docs/screenshots/landing.png)
+
 
 ---
 
