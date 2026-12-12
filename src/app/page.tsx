@@ -12,6 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 import Logo from "@/components/Logo";
 import ProductDemo from "@/components/landing/ProductDemo";
+import { LEGAL } from "@/components/legal/LegalLayout";
 
 const EASE = [0.23, 1, 0.32, 1] as const;
 
@@ -61,7 +62,7 @@ export default function LandingPage() {
           className="relative max-w-3xl mx-auto"
         >
           <h1 className="font-medium text-[46px] leading-[1.04] sm:text-6xl md:text-[84px] tracking-[-0.035em] text-ink mb-7">
-            Turn your {" "}
+            Turn your{" "}
             <span className="font-hand text-[1.25em] leading-none text-ink-mute inline-block -rotate-3 px-1">notes</span>{" "}
             into exam confidence
           </h1>
@@ -82,7 +83,7 @@ export default function LandingPage() {
         </motion.div>
       </section>
 
-      {/* 2. Demo — lavender panel */}
+      {/* 2. Demo */}
       <section className="px-3 md:px-6">
         <div className="relative overflow-hidden rounded-[40px] bg-lavender px-6 md:px-14 py-24">
           <div aria-hidden className="pointer-events-none absolute inset-0">
@@ -187,11 +188,11 @@ export default function LandingPage() {
       <footer className="px-6 md:px-14 py-12">
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-5">
           <Logo />
-          <p className="text-xs text-ink-mute">© 2026 Cards to Study. All rights reserved.</p>
+          <p className="text-xs text-ink-mute">© 2026 revisewithcards. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="text-sm text-ink-mute hover:text-ink transition-colors duration-150">Privacy</Link>
             <Link href="/terms" className="text-sm text-ink-mute hover:text-ink transition-colors duration-150">Terms</Link>
-            
+            <a href={`mailto:${LEGAL.email}`} className="text-sm text-ink-mute hover:text-ink transition-colors duration-150">Support</a>
           </div>
         </div>
       </footer>

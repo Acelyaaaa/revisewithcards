@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { LegalLayout, Section, List, LEGAL } from "@/components/legal/LegalLayout";
 
-export const metadata: Metadata = { title: "Privacy Policy — Cards to Study" };
+export const metadata: Metadata = { title: "Privacy Policy — revisewithcards" };
 
 export default function PrivacyPage() {
   return (
     <LegalLayout title="Privacy Policy">
       <Section title="Who we are">
         <p>
-          Cards to Study is operated by {LEGAL.operator} in the United Kingdom, and is the controller of
-          your personal data. Questions about this policy: <a className="text-violet-700 underline" href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>.
+          The revisewithcards service is operated by {LEGAL.operator} in the United Kingdom, who is the controller of
+          your personal data. Questions about this policy: <a className="underline" href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>.
         </p>
       </Section>
 
@@ -17,11 +17,11 @@ export default function PrivacyPage() {
         <List
           items={[
             "Account details: your name and email address, provided when you sign up.",
-            "Your decks: the flashcards generated from your PDFs, and the deck names (taken from your file names).",
-            "Study activity: how you rate cards, review dates, accuracy and streaks.",
+            "Your decks: the flashcards generated from your PDFs, your deck names, and the original file names of the PDFs you uploaded.",
+            "Study activity: whether you remembered each card, review dates, accuracy and streaks.",
             "AI tutor conversations: the messages you send and the replies you receive.",
             "Usage counts: how many PDFs and tutor sessions you have used, so we can apply plan limits.",
-            "Technical data: IP address and request details held in standard hosting logs.",
+            "Technical data: our hosting and sign-in providers keep standard server logs, such as your IP address and request details. We don't store these in our own database.",
           ]}
         />
         <p>

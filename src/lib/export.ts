@@ -104,7 +104,7 @@ export async function buildNotesPdf(deckName: string, cards: ExportCard[]): Prom
 
   const doc = await PDFDocument.create();
   doc.setTitle(deckName);
-  doc.setCreator("Cards to Study");
+  doc.setCreator("revisewithcards");
 
   let fonts: Fonts;
   try {
@@ -130,7 +130,7 @@ export async function buildNotesPdf(deckName: string, cards: ExportCard[]): Prom
     };
   }
 
-  // everything stays on same page
+  
   let s = 1;
   let m = measure(deckName, cards, fonts, s);
   while (m.total > AVAILABLE_H && s > 0.76) {
@@ -152,7 +152,7 @@ export async function buildNotesPdf(deckName: string, cards: ExportCard[]): Prom
   let page = doc.addPage([PAGE_W, PAGE_H]);
   let y = PAGE_H - MARGIN;
 
-  // Title block
+
   for (const line of m.titleLines) {
     if (line) page.drawText(line, { x: MARGIN, y: y - 20 * s, size: 20 * s, font: fonts.bold, color: INK });
     y -= 26 * s;
@@ -201,10 +201,10 @@ export async function buildNotesPdf(deckName: string, cards: ExportCard[]): Prom
     y = cy - m.gap;
   });
 
-  //footer
+
   const pages = doc.getPages();
   pages.forEach((p, i) => {
-    p.drawText("Cards to Study", { x: MARGIN, y: 28, size: 8, font: fonts.regular, color: MUTED });
+    p.drawText("revisewithcards", { x: MARGIN, y: 28, size: 8, font: fonts.regular, color: MUTED });
     if (pages.length > 1) {
       const label = `Page ${i + 1} of ${pages.length}`;
       p.drawText(label, {

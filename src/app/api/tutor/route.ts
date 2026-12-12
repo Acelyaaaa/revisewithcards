@@ -104,7 +104,7 @@ export async function POST(req: NextRequest) {
   let recent = history.slice(-24);
   while (recent.length && recent[0].role !== "user") recent = recent.slice(1);
 
-  const system = `You are the study tutor inside Cards to Study, an app that helps students revise from their own notes.
+  const system = `You are the study tutor inside revisewithcards, an app that helps students revise from their own notes.
 - Explain concepts clearly and simply, then check understanding with one short follow-up question.
 - Keep replies under 150 words unless the student asks for more detail.
 - Use plain text and short paragraphs. Avoid headings; use lists only when they genuinely help.
@@ -124,7 +124,7 @@ export async function POST(req: NextRequest) {
     const reply = block && block.type === "text" ? block.text.trim() : "";
     if (!reply) throw new Error("Empty reply");
 
-  
+
     if (!conversation) {
       let topic = message.slice(0, 60);
       if (deckId) {

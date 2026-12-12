@@ -1,23 +1,26 @@
 import type { Metadata } from "next";
 import { LegalLayout, Section, List, LEGAL } from "@/components/legal/LegalLayout";
 
-export const metadata: Metadata = { title: "Terms of Service — Cards to Study" };
+export const metadata: Metadata = { title: "Terms of Service — revisewithcards" };
 
 export default function TermsPage() {
   return (
     <LegalLayout title="Terms of Service">
       <Section title="Agreement">
         <p>
-          These terms apply when you use Cards to Study, operated by {LEGAL.operator} (&quot;we&quot;, &quot;us&quot;).
+          These terms apply when you use revisewithcards, operated by {LEGAL.operator} (&quot;we&quot;, &quot;us&quot;).
           By creating an account or using the service you agree to them and to our Privacy Policy.
         </p>
       </Section>
 
       <Section title="The service">
         <p>
-          Cards to Study turns PDFs you upload into flashcards, schedules reviews, and provides an AI study
-          tutor. The service is in an early stage. We may change, limit or discontinue features at any time.
+          revisewithcards turns PDFs you upload into flashcards, schedules reviews, and provides an AI study tutor.
+          It is a showcase project in an early stage, not a commercial service. We may change, limit or
+          discontinue features, or delete data and accounts, at any time, so please keep your own copy of anything
+          important (you can export any deck as a PDF).
         </p>
+        <p>You must be at least 13 years old to use it.</p>
       </Section>
 
       <Section title="Your account and usage limits">
@@ -59,12 +62,12 @@ export default function TermsPage() {
       </Section>
 
       <Section title="Availability and liability">
-                <p>
+        <p>
           The service is provided &quot;as is&quot;, without promises that it will be uninterrupted or error-free. Nothing in
           these terms limits liability that cannot lawfully be limited, including for death or personal injury
           caused by negligence or for fraud, or affects your statutory consumer rights. Otherwise, to the extent
-          the law allows, we are not liable for indirect or consequential loss, and our total liability to you is
-          limited to £50.
+          the law allows, we are not liable for indirect or consequential loss, and our total liability is limited
+          to the amount you paid us in the previous 12 months.
         </p>
       </Section>
 
@@ -78,7 +81,7 @@ export default function TermsPage() {
       <Section title="General">
         <p>
           We may update these terms and will change the date above when we do. These terms are governed by the
-          laws of England and Wales. Contact: <a className="text-violet-700 underline" href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>.
+          laws of England and Wales. Contact: <a className="underline" href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>.
         </p>
       </Section>
     </LegalLayout>

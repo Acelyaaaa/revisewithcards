@@ -7,7 +7,7 @@ const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: 
 const hand = Reenie_Beanie({ subsets: ["latin"], weight: "400", variable: "--font-hand", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Cards to Study",
+  title: "revisewithcards",
   description:
     "Upload your lecture notes or PDFs and get AI-generated flashcards, spaced repetition and an AI tutor — all in one place.",
   keywords: ["flashcards", "AI study", "revision", "university", "spaced repetition"],

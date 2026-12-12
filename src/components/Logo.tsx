@@ -11,7 +11,7 @@ export default function Logo() {
         <rect x="8" y="14" width="34" height="44" rx="8" fill="#2b2926" />
         <path d="M17 36l6 6 11-13" stroke="#fdfcf8" strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      <span className="font-medium text-[15px] tracking-tight text-ink">Cards to study</span>
+      <span className="font-medium text-[15px] tracking-tight text-ink">revise with cards</span>
     </span>
   );
 }

@@ -3,8 +3,8 @@ import Logo from "@/components/Logo";
 
 export const LEGAL = {
   operator: "Acelya Ilik",
-  email: "sitesbyacelya@gmail.com",
-  updated: "18 November 2026",
+  email: "revisecards@gmail.com",
+  updated: "5 December 2026",
 };
 
 export function LegalLayout({
@@ -33,7 +33,7 @@ export function LegalLayout({
       </main>
       <footer className="border-t border-line px-6 py-8">
         <div className="max-w-2xl mx-auto flex items-center justify-between text-xs text-ink-mute">
-          <span>© 2026 Cards to Study</span>
+          <span>© 2026 revisewithcards</span>
           <div className="flex gap-5">
             <Link href="/privacy" className="hover:text-ink transition-colors duration-150">Privacy</Link>
             <Link href="/terms" className="hover:text-ink transition-colors duration-150">Terms</Link>

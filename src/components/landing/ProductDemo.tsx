@@ -54,7 +54,7 @@ export default function ProductDemo() {
             <div className="w-2.5 h-2.5 rounded-full bg-[#cfe0d1]" />
           </div>
           <div className="flex-1 bg-cream border border-line rounded-full h-6 mx-5 flex items-center px-3">
-            <span className="text-[11px] text-ink-mute">cardstostudy.app/dashboard/{tabs[active].id}</span>
+            <span className="text-[11px] text-ink-mute">revisewithcards.com/dashboard/{tabs[active].id}</span>
           </div>
         </div>
 
