@@ -109,4 +109,4 @@ Re-reading long lecture slides is slow, and most of it doesn't stick. I wanted a
 
 - Email: acelyai2003@gmail.com
 - GitHub: [@Acelyaaaa](https://github.com/Acelyaaaa)
-- LinkedIn: https://www.linkedin.com/in/YOUR-PROFILE
+
