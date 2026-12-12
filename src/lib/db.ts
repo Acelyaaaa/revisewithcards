@@ -11,11 +11,11 @@ function createPool() {
     connectionString: process.env.DATABASE_URL,
     ssl: { rejectUnauthorized: false },
     max: 5,
-    idleTimeoutMillis: 10000,
-    connectionTimeoutMillis: 10000,
+    idleTimeoutMillis: 10000, // drop idle connections before Neon does
+    connectionTimeoutMillis: 10000, // Neon can take a few seconds to wake up
     keepAlive: true,
   });
-  
+
   p.on("error", (err) => {
     console.warn("Idle database connection closed:", err.message);
   });
@@ -42,21 +42,34 @@ export async function getUserByClerkId(clerkId: string) {
 }
 
 export async function createUser(clerkId: string, email: string, name: string) {
-  const r = await db.query(
-    `INSERT INTO users (clerk_id, email, name)
-     VALUES ($1, $2, $3)
-     ON CONFLICT (clerk_id)
-     DO UPDATE SET email = $2, name = $3
+
+  const relinked = await db.query(
+    `UPDATE users SET clerk_id = $1, name = $3, updated_at = NOW()
+     WHERE email = $2 AND clerk_id <> $1
      RETURNING *`,
     [clerkId, email, name]
   );
+  let user = relinked.rows[0];
+
+  if (!user) {
+    const r = await db.query(
+      `INSERT INTO users (clerk_id, email, name)
+       VALUES ($1, $2, $3)
+       ON CONFLICT (clerk_id)
+       DO UPDATE SET email = $2, name = $3
+       RETURNING *`,
+      [clerkId, email, name]
+    );
+    user = r.rows[0];
+  }
+
   await db.query(
     `INSERT INTO user_statistics (user_id)
      VALUES ($1)
      ON CONFLICT (user_id) DO NOTHING`,
-    [r.rows[0].id]
+    [user.id]
   );
-  return r.rows[0];
+  return user;
 }
 
 
@@ -332,6 +345,7 @@ export async function updateStreak(userId: number) {
     [streak, today, userId]
   );
 }
+
 
 
 export async function getTutorUsage(userId: number, tier?: string | null) {
